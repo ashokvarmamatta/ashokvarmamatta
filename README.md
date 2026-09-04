@@ -115,6 +115,34 @@ I am an **Android Developer** based in Hyderabad, India, specializing in high-pe
 
 <br/>
 
+### 📐 Form Factors — What Runs Where
+
+Android stopped being one screen a while ago, and from **targetSdk 37 it stopped being optional**:
+Android 17 ignores orientation, aspect-ratio and resizability restrictions on any display whose
+smallest width is 600dp or more, and the manifest opt-out that existed on Android 16 has been
+removed. So "portrait-locked, therefore adaptive is someone else's problem" is no longer a position
+you can hold. Here is the honest split of where I actually am.
+
+| Form factor | Status | What that means in practice |
+|---|---|---|
+| **Phone** | ✅ Shipping | Where the 25M+ installs live. Edge-to-edge, inset-stable Compose, Media3, CameraX. |
+| **Web — Wasm + JS** | ✅ Shipping | Chitra's engine is Compose Multiplatform; the same Kotlin builds to `wasmJs` and `js`. |
+| **Desktop — JVM** | ✅ Shipping | Same codebase, `jvm()` target. One UI layer, three runtimes. |
+| **Tablet / large screen** | 🟡 In progress | Three apps I work on already target SDK 37, so the platform resizes them whether or not I opted in. Moving them onto layouts keyed on **window size class — width first, then height** rather than a portrait lock the platform no longer honours. |
+| **Foldable** | 🟡 Learning | Hinge-aware placement via `FoldingFeature`. The assumption to unlearn: trifolds and landscape foldables open **landscape-first**, and trifolds report no tabletop posture at all — so posture UI has to gate on the feature reported, never on "this is a foldable". |
+| **Android TV** | ⬜ Not yet | Next, because it is the shortest distance from what I already do — a Media3 app with HLS and Cast is the natural starting point, and the hard part there is D-pad focus and offset, not playback. |
+| **Wear OS / Android Auto** | ⬜ Not yet | Not built. Not claiming it. |
+
+<p align="center">
+  <img src="https://img.shields.io/badge/targetSdk_37-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Android_17_windowing-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/WindowSizeClass-4285F4?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Edge_to_Edge-4285F4?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Compose_Multiplatform-7F52FF?style=flat-square&logo=jetpackcompose&logoColor=white" />
+</p>
+
+<br/>
+
 ### 🌟 Featured Engineering Projects
 
 <table>
